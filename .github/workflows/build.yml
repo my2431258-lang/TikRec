@@ -7,7 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o project.zip
+      - run: |
+          best=$(for z in project*.zip; do echo "$(unzip -p "$z" app/build.gradle | awk '/versionCode/{print $2}') $z"; done | sort -n | tail -1 | cut -d' ' -f2-)
+          unzip -o "$best"
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: actions/setup-python@v5
